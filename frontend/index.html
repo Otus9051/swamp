@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Streamrip WebUI</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,700;1,400&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1>SWAMP</h1>
+            <p class="subtitle">Streamrip Web App for Music Preservation</p>
+        </header>
+
+        <div class="left-col">
+            <section class="panel">
+                <h2>Configuration</h2>
+                <div class="form-group">
+                    <label for="dest-path">Destination Directory:</label>
+                    <input type="text" id="dest-path" placeholder="/path/to/music">
+                </div>
+                <div class="form-group row align-bottom">
+                    <div class="flex-grow">
+                        <label for="lastfm-api-key">Last.fm API Key:</label>
+                        <input type="text" id="lastfm-api-key"
+                            placeholder="Enter Last.fm API Key (e.g., 0123456789abcdef)">
+                    </div>
+                    <button id="btn-test-auth" onclick="testAuth()" class="secondary-btn">Test Auth</button>
+                </div>
+                <div id="auth-status" class="status-msg"></div>
+            </section>
+
+            <section class="panel">
+                <h2>Last.fm Importer</h2>
+                <div class="form-group row align-bottom">
+                    <div class="flex-grow">
+                        <label for="lastfm-username">Last.fm Username:</label>
+                        <input type="text" id="lastfm-username" placeholder="Username">
+                    </div>
+                    <div>
+                        <label for="lastfm-from">From:</label>
+                        <input type="date" id="lastfm-from">
+                    </div>
+                    <div>
+                        <label for="lastfm-to">To:</label>
+                        <input type="date" id="lastfm-to">
+                    </div>
+                </div>
+                <div class="form-group row align-bottom">
+                    <div>
+                        <input type="checkbox" id="lastfm-lifetime">
+                        <label for="lastfm-lifetime">Account Lifetime (Fetch All)</label>
+                    </div>
+                    <button id="btn-fetch" onclick="fetchLastFm()" class="primary-btn-inline">Fetch Recent
+                        Albums</button>
+                </div>
+                <div id="fetch-status" class="status-msg"></div>
+            </section>
+
+            <section class="panel">
+                <h2>YouTube Importer</h2>
+                <div class="form-group row align-bottom">
+                    <div class="flex-grow">
+                        <label for="yt-url">YouTube Playlist URL:</label>
+                        <input type="text" id="yt-url" placeholder="https://youtube.com/playlist?list=...">
+                    </div>
+                </div>
+                <div class="form-group row align-bottom">
+                    <div>
+                        <input type="checkbox" id="yt-songlink" checked>
+                        <label for="yt-songlink" class="inline-label">Use song.link to get Artist - Album (Slower but
+                            cleaner)</label>
+                    </div>
+                    <button id="btn-fetch-yt" onclick="fetchYouTube()" class="primary-btn-inline">Fetch
+                        Playlist</button>
+                </div>
+                <div id="yt-status" class="status-msg"></div>
+            </section>
+
+            <section class="panel">
+                <h2>Apple Music Importer</h2>
+                <div class="form-group row align-bottom">
+                    <div class="flex-grow">
+                        <label for="am-url">Web Playlist URL:</label>
+                        <input type="text" id="am-url" placeholder="https://music.apple.com/...">
+                    </div>
+                    <button id="btn-fetch-am-url" onclick="fetchAppleMusicUrl()" class="primary-btn-inline">Scrape
+                        URL</button>
+                </div>
+                <div class="form-group row align-bottom">
+                    <div class="flex-grow">
+                        <label for="am-file">Select Library Export (XML, TSV, HTML):</label>
+                        <input type="file" id="am-file" accept=".xml,.tsv,.txt,.html,.htm"
+                            style="display: block; margin-top: 5px;">
+                    </div>
+                    <button id="btn-fetch-am" onclick="processAppleMusic()" class="primary-btn-inline">Process
+                        File</button>
+                </div>
+                <div id="am-status" class="status-msg"></div>
+            </section>
+        </div>
+
+        <div class="right-col">
+            <section class="panel">
+                <h2>Queue Editor</h2>
+                <div class="editor-controls">
+                    <button id="btn-dedupe" onclick="checkLibrary()">Deduplicate vs Library</button>
+                    <button id="btn-clear" onclick="clearQueue()" class="danger-btn">Clear Queue</button>
+                </div>
+
+                <div class="form-group row align-bottom" style="margin-bottom: 15px;">
+                    <div class="flex-grow">
+                        <input type="text" id="manual-queue-input"
+                            placeholder="Type an Artist - Album or Track here...">
+                    </div>
+                    <button id="btn-add-manual" onclick="addManualQueue()" class="primary-btn-inline">Add to
+                        Queue</button>
+                </div>
+
+                <p class="hint">One item per line. You can manually edit this list before downloading.</p>
+                <textarea id="queue-text" rows="12" placeholder="Items will appear here..."></textarea>
+                <div class="queue-stats" id="queue-stats">Total: 0</div>
+
+                <div class="download-options form-group panel-group">
+                    <div class="row" style="margin-bottom: 10px;">
+                        <label><strong>Media Type:</strong></label>
+                        <div>
+                            <input type="radio" id="media-album" name="media-type" value="album" checked>
+                            <label for="media-album" class="inline-label">Albums</label>
+                        </div>
+                        <div>
+                            <input type="radio" id="media-track" name="media-type" value="track">
+                            <label for="media-track" class="inline-label">Tracks</label>
+                        </div>
+                    </div>
+                    <div class="row align-bottom">
+                        <label for="platform-pref"><strong>Platform Fallback:</strong></label>
+                        <select id="platform-pref" class="flex-grow">
+                            <option value="qobuz_only">Qobuz (Only)</option>
+                            <option value="deezer_only">Deezer (Only)</option>
+                            <option value="qobuz_deezer">Qobuz (Fallback to Deezer)</option>
+                            <option value="deezer_qobuz">Deezer (Fallback to Qobuz)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <button id="btn-download" class="primary-btn" onclick="startDownload()">Start Streamrip
+                    Download</button>
+            </section>
+            <section class="panel">
+                <h2>Ripper Progress</h2>
+                <div class="status-indicator">
+                    <span id="run-status">Status: Idle</span>
+                    <button id="btn-cancel" class="danger-btn" onclick="cancelDownload()" disabled>Cancel
+                        Download</button>
+                </div>
+                <div class="progress-bar-container">
+                    <div class="progress-bar" id="progress-bar" style="width: 0%"></div>
+                </div>
+                <p id="current-task" class="current-task"></p>
+                <div class="log-container" id="log-container">
+                    <!-- Logs will appear here -->
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <script src="amconvert.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>

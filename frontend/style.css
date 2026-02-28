@@ -1,0 +1,355 @@
+:root {
+    /* Light Mode - "Clean Paper" */
+    --bg-color: #f0f0f0;
+    --text-color: #111;
+    --panel-bg: #fff;
+    --border-color: #111;
+    --primary-color: #0052cc;
+    --primary-hover: #003d99;
+    --danger-color: #e60000;
+    --danger-hover: #b30000;
+    --success-color: #00802b;
+    --disabled-bg: #e0e0e0;
+    --disabled-color: #666;
+
+    /* New Brutalist shadow */
+    --shadow-solid: 4px 4px 0px 0px var(--border-color);
+    --shadow-solid-hover: 2px 2px 0px 0px var(--border-color);
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        /* Dark Mode - "High Contrast Terminal" */
+        --bg-color: #121212;
+        --text-color: #f5f5f5;
+        --panel-bg: #1e1e1e;
+        --border-color: #888;
+        --primary-color: #3399ff;
+        --primary-hover: #1a75ff;
+        --danger-color: #ff3333;
+        --danger-hover: #e60000;
+        --success-color: #33cc33;
+        --disabled-bg: #333;
+        --disabled-color: #888;
+
+        --shadow-solid: 4px 4px 0px 0px var(--border-color);
+        --shadow-solid-hover: 2px 2px 0px 0px var(--border-color);
+    }
+}
+
+body {
+    font-family: 'IBM Plex Mono', 'Courier New', Courier, monospace;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    margin: 0;
+    padding: 30px 20px;
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 30px;
+}
+
+@media (min-width: 1000px) {
+    .container {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+header {
+    grid-column: 1 / -1;
+    margin-bottom: 10px;
+    border: 3px solid var(--border-color);
+    background-color: var(--panel-bg);
+    padding: 20px 30px;
+    box-shadow: var(--shadow-solid);
+}
+
+h1 {
+    margin: 0 0 5px 0;
+    font-size: 2.2em;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: -1px;
+}
+
+.subtitle {
+    margin: 0;
+    color: var(--text-color);
+    opacity: 0.8;
+}
+
+.panel {
+    background-color: var(--panel-bg);
+    border: 3px solid var(--border-color);
+    padding: 25px;
+    height: fit-content;
+    box-shadow: var(--shadow-solid);
+    transition: transform 0.1s, box-shadow 0.1s;
+}
+
+h2 {
+    margin-top: 0;
+    font-size: 1.3em;
+    border-bottom: 3px solid var(--border-color);
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+}
+
+.row {
+    display: flex;
+    gap: 15px;
+}
+
+.align-bottom {
+    align-items: flex-end;
+}
+
+.flex-grow {
+    flex-grow: 1;
+}
+
+input[type="text"],
+input[type="date"],
+select,
+textarea {
+    width: 100%;
+    padding: 10px 12px;
+    font-family: inherit;
+    font-size: 1em;
+    border: 2px solid var(--border-color);
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    box-sizing: border-box;
+    transition: outline 0.1s, background-color 0.2s;
+}
+
+input[type="text"]:focus,
+input[type="date"]:focus,
+select:focus,
+textarea:focus {
+    outline: none;
+    background-color: var(--panel-bg);
+    border-color: var(--primary-color);
+}
+
+textarea {
+    resize: vertical;
+    border: 3px solid var(--border-color);
+}
+
+button {
+    padding: 10px 20px;
+    font-family: inherit;
+    font-weight: bold;
+    font-size: 1em;
+    border: 2px solid var(--border-color);
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    cursor: pointer;
+    box-shadow: 2px 2px 0px 0px var(--border-color);
+    transition: all 0.1s ease;
+    text-transform: uppercase;
+}
+
+button:hover:not(:disabled) {
+    transform: translate(2px, 2px);
+    box-shadow: 0px 0px 0px 0px var(--border-color);
+}
+
+button:active:not(:disabled) {
+    background-color: var(--disabled-bg);
+}
+
+button:disabled {
+    background-color: var(--disabled-bg);
+    color: var(--disabled-color);
+    cursor: not-allowed;
+    box-shadow: none;
+    transform: none;
+    opacity: 0.7;
+}
+
+.primary-btn {
+    background-color: var(--primary-color);
+    color: white;
+    border-color: var(--border-color);
+    width: 100%;
+    margin-top: 20px;
+    padding: 15px;
+    font-size: 1.2em;
+}
+
+.primary-btn:hover:not(:disabled) {
+    background-color: var(--primary-hover);
+}
+
+
+
+.primary-btn-inline:hover:not(:disabled) {
+    background-color: var(--primary-hover);
+}
+
+.secondary-btn {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    height: 43px;
+}
+
+.danger-btn {
+    background-color: var(--danger-color);
+    color: white;
+    border-color: var(--border-color);
+}
+
+.danger-btn:hover:not(:disabled) {
+    background-color: var(--danger-hover);
+}
+
+.editor-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.hint {
+    font-size: 0.9em;
+    color: var(--text-color);
+    opacity: 0.8;
+    margin-top: -5px;
+    margin-bottom: 15px;
+}
+
+.queue-stats {
+    text-align: right;
+    font-size: 0.9em;
+    font-weight: bold;
+    margin-top: 8px;
+    border-top: 2px dashed var(--border-color);
+    padding-top: 5px;
+}
+
+.status-msg {
+    margin-top: 12px;
+    font-style: italic;
+    font-weight: bold;
+}
+
+.status-indicator {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    font-weight: bold;
+    font-size: 1.1em;
+    padding: 10px;
+    background-color: var(--bg-color);
+    border: 2px solid var(--border-color);
+}
+
+.progress-bar-container {
+    width: 100%;
+    height: 20px;
+    background-color: var(--bg-color);
+    border: 2px solid var(--border-color);
+    margin-bottom: 15px;
+    overflow: hidden;
+    position: relative;
+    box-shadow: inset 2px 2px 0px rgba(0, 0, 0, 0.1);
+}
+
+@media (prefers-color-scheme: dark) {
+    .progress-bar-container {
+        box-shadow: inset 2px 2px 0px rgba(0, 0, 0, 0.5);
+    }
+}
+
+.progress-bar {
+    height: 100%;
+    background-color: var(--primary-color);
+    transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    border-right: 2px solid var(--border-color);
+}
+
+.current-task {
+    font-weight: bold;
+    margin-bottom: 15px;
+    padding: 10px;
+    background: var(--bg-color);
+    border: 2px solid var(--border-color);
+}
+
+.log-container {
+    height: 450px;
+    overflow-y: auto;
+    background-color: var(--bg-color);
+    border: 3px solid var(--border-color);
+    padding: 15px;
+    font-size: 0.9em;
+    white-space: pre-wrap;
+    box-shadow: inset 2px 2px 0px rgba(0, 0, 0, 0.05);
+}
+
+.left-col {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+.right-col {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+.log-entry {
+    margin-bottom: 6px;
+    border-bottom: 1px dotted var(--border-color);
+    padding-bottom: 4px;
+}
+
+.panel-group {
+    background-color: var(--bg-color);
+    border: 2px solid var(--border-color);
+    padding: 15px;
+    margin-bottom: 15px;
+}
+
+/* Custom Checkbox/Radio styling for brutalist look */
+input[type="radio"],
+input[type="checkbox"] {
+    accent-color: var(--border-color);
+    transform: scale(1.2);
+    margin-right: 8px;
+    cursor: pointer;
+}
+
+.inline-label {
+    display: inline !important;
+    font-weight: normal !important;
+}
+
+.primary-btn-inline {
+    background-color: var(--primary-color);
+    color: white;
+    border-color: var(--border-color);
+    height: auto;
+    min-height: 43px;
+    white-space: nowrap;
+}
