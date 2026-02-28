@@ -2,6 +2,8 @@
 
 **SWAMP** is a powerful, modern, "brutalist" Web UI that acts as a desktop-class hub for organizing and batch-downloading music via the [Streamrip](https://github.com/nathom/streamrip) CLI. It bridges the gap between various music discovery platforms (Last.fm, Apple Music, YouTube) and your local music library, making batch preservation effortless.
 
+This app is also entirely vibe coded using Google Antigravity. Bug fixing has been done manually. 
+
 ## Features
 
 - **Multi-Platform Importers**: Extract track and album lists instantly from multiple sources into a dynamic Queue Editor.
